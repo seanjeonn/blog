@@ -13,10 +13,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={websiteLd} />
-      <div className="page-head">
-        <h1>{site.name}</h1>
-        <p>{site.description}</p>
-      </div>
+      <h1 className="sr-only">{site.name}</h1>
       <PostList posts={getPosts()} />
     </>
   );

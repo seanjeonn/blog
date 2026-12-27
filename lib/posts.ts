@@ -1,11 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { tags, type Tag } from "@/content/tags";
-import { parsePost, splitFrontmatter, type Frontmatter } from "./frontmatter";
+import { parsePost, type Frontmatter } from "./frontmatter";
 import { compileMdx, type Compiled } from "./mdx/compile";
 
 const postsDir = path.join(process.cwd(), "content/posts");
-const aboutFile = path.join(process.cwd(), "content/about.mdx");
 
 /** 사람이 채워야 할 자리를 나타내는 표시. 남아 있으면 발행할 수 없다. */
 export const PLACEHOLDER = "[작성 필요";
@@ -50,11 +49,6 @@ export function getUsedTags(): { tag: Tag; label: string; count: number }[] {
       count: posts.filter((post) => post.tags.includes(tag)).length,
     }))
     .filter(({ count }) => count > 0);
-}
-
-export function getAbout() {
-  const { body } = splitFrontmatter(fs.readFileSync(aboutFile, "utf8"));
-  return { body, isComplete: !body.includes(PLACEHOLDER) };
 }
 
 /** 컴파일하고, 규칙을 어겼으면 빌드를 멈춘다. */

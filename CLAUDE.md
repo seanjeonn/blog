@@ -4,6 +4,10 @@
 
 이 저장소는 한국어 개발 블로그입니다. 글은 `content/posts/<slug>.mdx` 파일 하나이고, `npm run check`를 통과하지 못한 글은 배포되지 않습니다.
 
+## 화면
+
+블로그는 가장 단순한 형태로 유지합니다. 소개말, 구호, 안내 문장처럼 없어도 되는 문구를 화면에 넣지 않습니다.
+
 ## 순서
 
 1. 글 유형에 맞는 틀을 `content/posts/<slug>.mdx`로 복사합니다. AI 개발 글은 `templates/ai-dev.mdx`, 프로젝트 글은 `templates/project.mdx`입니다.

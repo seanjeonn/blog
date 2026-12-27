@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
-  authors: [{ name: site.author.name, url: "/about" }],
+  authors: [{ name: site.author.name, url: site.author.github }],
   openGraph: { siteName: site.name, locale: site.locale, type: "website" },
   twitter: { card: "summary_large_image" },
   alternates: { types: { "application/rss+xml": "/rss.xml" } },
@@ -38,7 +38,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Link>
           <nav aria-label="주요 메뉴">
             <Link href="/tags">태그</Link>
-            <Link href="/about">소개</Link>
             <ThemeToggle />
           </nav>
         </header>

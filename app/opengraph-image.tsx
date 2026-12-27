@@ -6,5 +6,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage({ title: site.description, label: site.author.name });
+  return ogImage({ title: site.name, label: site.author.name });
 }

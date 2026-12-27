@@ -21,8 +21,7 @@ Next.js와 MDX로 만든 정적 블로그입니다. 글은 파일 하나이고, 
 
 | 바꿀 것 | 파일 |
 | --- | --- |
-| 블로그 이름, 소개, 작성자 | `lib/site.ts` |
-| 소개 페이지 | `content/about.mdx` |
+| 블로그 이름, 검색용 설명, 작성자 | `lib/site.ts` |
 | 태그 | `content/tags.ts` |
 | 색, 글꼴, 글자 크기 | `app/globals.css` 맨 위 |
 | 코드 글꼴 | `app/layout.tsx`의 `JetBrains_Mono` |

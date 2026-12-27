@@ -7,7 +7,7 @@ import { PostDate } from "@/components/post-date";
 import { tags } from "@/content/tags";
 import { postTypes } from "@/lib/frontmatter";
 import { getPost, getPosts, render } from "@/lib/posts";
-import { absoluteUrl, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { postLd } from "@/lib/structured-data";
 
 // 빌드할 때 만든 글 말고는 모두 404로 둔다.
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/posts/[slug]">): 
       locale: site.locale,
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
-      authors: [absoluteUrl("/about")],
+      authors: [site.author.github],
       tags: post.tags.map((tag) => tags[tag]),
     },
   };
@@ -61,9 +61,9 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
         </p>
         <h1>{post.title}</h1>
         <p className="post-meta">
-          <Link href="/about" rel="author">
+          <a href={site.author.github} rel="author">
             {site.author.name}
-          </Link>
+          </a>
           <PostDate date={post.date} />
           {post.updated && (
             <span>

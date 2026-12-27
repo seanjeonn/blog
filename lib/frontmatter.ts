@@ -47,7 +47,7 @@ export type ParsedFile = {
   errors: string[];
 };
 
-export function splitFrontmatter(source: string): { yaml: string | null; body: string } {
+function splitFrontmatter(source: string): { yaml: string | null; body: string } {
   const match = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(source);
   if (!match) return { yaml: null, body: source };
   const lines = match[0].split("\n").length - 1;

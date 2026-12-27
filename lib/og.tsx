@@ -42,7 +42,7 @@ export async function ogImage({ title, label }: { title: string; label: string }
           {title}
         </div>
         <div style={{ display: "flex", fontSize: 32, fontWeight: 500, color: "#a3adb3" }}>
-          {site.name}
+          {title === site.name ? "" : site.name}
         </div>
       </div>
     ),

@@ -13,7 +13,8 @@ function resolveUrl(): string {
 export const site = {
   url: resolveUrl(),
   name: "개발 블로그",
-  description: "AI 개발과 직접 만든 프로젝트를 기록합니다.",
+  /** 화면에는 보이지 않는다. 검색 결과와 RSS에만 쓴다. */
+  description: "AI 개발과 프로젝트에 관한 수현의 개발 블로그",
   locale: "ko_KR",
   language: "ko",
   author: {
