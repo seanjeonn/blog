@@ -1,0 +1,89 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { test } from "node:test";
+import { checkPost } from "@/lib/posts";
+
+const head = (extra = "") => `---
+title: 테스트로 쓰는 글 제목
+description: 빌드 검사가 올바르게 동작하는지 확인하려고 만든 글입니다. 실제로 발행하지 않습니다.
+summary:
+  - 첫 번째 요약 문장입니다.
+  - 두 번째 요약 문장입니다.
+type: project
+tags: [web]
+date: 2026-01-02
+${extra}---
+`;
+
+const check = (body: string, extra?: string, slug = "sample") =>
+  checkPost(slug, head(extra) + body);
+
+test("올바른 글은 통과한다", async () => {
+  const body = `
+## 질문일까요?
+
+수식 $a^2$와 \\$5, 각주[^1]입니다. {/* 메모 */}
+
+\`\`\`ts title="a.ts" {1}
+const tag = "<div>";
+\`\`\`
+
+<Callout type="tip">
+내용
+</Callout>
+
+[^1]: 각주 내용
+`;
+  assert.deepEqual(await check(body), []);
+});
+
+for (const name of ["ai-dev", "project"]) {
+  test(`${name} 틀은 초안으로 통과하고, 그대로는 발행할 수 없다`, async () => {
+    const source = fs.readFileSync(`templates/${name}.mdx`, "utf8");
+    assert.deepEqual(await checkPost("sample", source), []);
+    const published = await checkPost("sample", source.replace("draft: true\n", ""));
+    assert.match(published.join(), /작성 필요/);
+  });
+}
+
+const rejected: [name: string, body: string, expected: RegExp][] = [
+  ["HTML 태그", "<div>내용</div>", /<div>은 쓸 수 없습니다/],
+  ["import", 'import x from "node:fs"', /import와 export/],
+  ["표현식", "값은 {process.env.HOME}", /표현식/],
+  ["속성 표현식", "<Callout type={1}>\n내용\n</Callout>", /문자열/],
+  ["알 수 없는 속성", '<Callout type="tip" color="red">\n내용\n</Callout>', /없는 속성/],
+  ["잘못된 강조 종류", '<Callout type="danger">\n내용\n</Callout>', /중 하나/],
+  ["# 제목", "# 제목", /글 제목은/],
+  ["건너뛴 헤더", "### 소제목", /앞에 ##/],
+  ["언어 없는 코드", "```\ncode\n```", /언어를 적어야/],
+  ["모르는 언어", "```nolang\ncode\n```", /모르는 코드 언어/],
+  ["마크다운 이미지", "![설명](/images/a.png)", /<Figure/],
+  ["없는 이미지", '<Figure src="/images/none.png" alt="설명" />', /이미지 파일이 없습니다/],
+  ["images 밖의 파일", '<Figure src="/images/../../package.json" alt="설명" />', /images/],
+  ["alt 없는 이미지", '<Figure src="/images/post-check-flow.svg" />', /alt/],
+  ["하나뿐인 열", "<Columns>\n<Column>\n\n내용\n\n</Column>\n</Columns>", /정확히 2개/],
+  ["끊어진 글 링크", "[글](/posts/none)", /없는 글/],
+  ["잘못된 수식", "$$\n\\frac{1\n$$", /번째 줄/],
+  ["닫지 않은 태그", '<Callout type="tip">\n내용', /번째 줄/],
+];
+
+for (const [name, body, expected] of rejected) {
+  test(`${name}: 거부한다`, async () => {
+    assert.match((await check(body)).join("\n"), expected);
+  });
+}
+
+test("줄 번호는 원본 파일과 같고, 여러 오류를 한 번에 알려준다", async () => {
+  const errors = await check("\n<div />\n\n# 제목\n");
+  const line = head().split("\n").length + 1;
+  assert.equal(errors.length, 2);
+  assert.match(errors[0], new RegExp(`^${line}번째 줄`));
+});
+
+test("frontmatter 오류를 거부한다", async () => {
+  assert.match((await check("", "updated: 2025-01-01\n")).join(), /updated/);
+  assert.match((await check("", "updated: 2026-02-30\n")).join(), /실제 날짜/);
+  assert.match((await check("", "category: x\n")).join(), /frontmatter/);
+  assert.match((await checkPost("sample", "본문만")).join(), /frontmatter가 필요/);
+  assert.match((await check("", "", "한글_이름")).join(), /파일 이름/);
+});

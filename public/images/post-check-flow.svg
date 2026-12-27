@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<rect width="1200" height="420" fill="#f4f6f7"/>
+<g fill="#ffffff" stroke="#b9c3c9" stroke-width="2"><rect x="60" y="80" width="280" height="120" rx="10"/><rect x="460" y="80" width="280" height="120" rx="10"/><rect x="860" y="80" width="280" height="120" rx="10"/></g>
+<rect x="460" y="290" width="280" height="80" rx="10" fill="#fbf1e6" stroke="#97500a" stroke-width="2"/>
+<g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M350 140h95m-12-9l12 9-12 9M750 140h95m-12-9l12 9-12 9" stroke="#5b676e"/><path d="M600 210v65m-9-12l9 12 9-12M450 330H200V215m-9 12l9-12 9 12" stroke="#97500a"/></g>
+<g text-anchor="middle" fill="#1b2125" font-size="28" font-weight="700"><text x="200" y="133">MDX 글</text><text x="600" y="133">규칙 검사</text><text x="1000" y="133">정적 페이지</text><text x="600" y="340" fill="#97500a">줄 번호와 오류</text></g>
+<g text-anchor="middle" fill="#5b676e" font-size="22"><text x="200" y="170">content/posts</text><text x="600" y="170">npm run check</text><text x="1000" y="170">next build</text><text x="800" y="122">통과</text><text x="650" y="252">실패</text><text x="325" y="318">고쳐서 다시</text></g>
+</svg>
