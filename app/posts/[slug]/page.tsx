@@ -110,15 +110,15 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
           ))}
         </ul>
         {(newer || older) && (
-          <nav className="post-nav" aria-label="다른 글">
+          <nav className="post-nav" aria-label="이전 글과 다음 글">
             {older && (
-              <Link href={`/posts/${older.slug}`}>
+              <Link href={`/posts/${older.slug}`} rel="prev">
                 <span>이전 글</span>
                 {older.title}
               </Link>
             )}
             {newer && (
-              <Link href={`/posts/${newer.slug}`}>
+              <Link href={`/posts/${newer.slug}`} rel="next" className="next">
                 <span>다음 글</span>
                 {newer.title}
               </Link>

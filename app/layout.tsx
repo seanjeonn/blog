@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/lib/site";
 import { themeScript } from "@/lib/theme-script";
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#content">
           본문으로 건너뛰기
         </a>
-        <header className="site-header">
+        <SiteHeader>
           <Link href="/" className="site-name">
             {site.name}
           </Link>
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/tags">태그</Link>
             <ThemeToggle />
           </nav>
-        </header>
+        </SiteHeader>
         <main id="content">{children}</main>
         <footer className="site-footer">
           <span>© {site.author.name}</span>
