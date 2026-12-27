@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { compileMdx } from "@/lib/mdx/compile";
-import { checkPost, getAbout, listPostFiles } from "@/lib/posts";
+import { checkPost, listPostFiles } from "@/lib/posts";
 
 async function main() {
   const files = listPostFiles();
@@ -17,13 +16,6 @@ async function main() {
   for (const file of files) {
     const source = fs.readFileSync(path.join("content/posts", file), "utf8");
     report(`content/posts/${file}`, await checkPost(file.replace(/\.mdx$/, ""), source));
-  }
-
-  const about = getAbout();
-  const compiled = await compileMdx(about.body);
-  report("content/about.mdx", compiled.ok ? [] : compiled.errors);
-  if (!about.isComplete) {
-    console.warn("! content/about.mdx에 채울 곳이 남아 있어 검색 노출에서 제외됩니다");
   }
 
   if (failed > 0) {

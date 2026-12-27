@@ -35,7 +35,8 @@
 
 html {
   font-size: 17px;
-  scroll-padding-top: 1.5rem;
+  /* 목차로 위로 이동하면 상단 바가 나타나므로 그만큼 비워 둔다. */
+  scroll-padding-top: 5.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -82,7 +83,7 @@ button {
 
 /* 틀 */
 
-.site-header,
+.site-header > div,
 main,
 .site-footer {
   max-width: calc(var(--width) + 2.5rem);
@@ -91,10 +92,29 @@ main,
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+  transition: transform 0.2s ease;
+}
+
+/* 키보드로 메뉴에 들어온 동안에는 숨기지 않는다. */
+.site-header[data-hidden="true"]:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
+}
+
+.site-header > div {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: 1.25rem;
+  padding-block: 0.9rem;
 }
 
 .site-header a {
@@ -156,7 +176,7 @@ main {
   top: 1rem;
   padding: 0.5rem 0.75rem;
   background: var(--bg);
-  z-index: 1;
+  z-index: 2;
 }
 
 .page-head {
@@ -325,8 +345,8 @@ main {
 
   .toc > div {
     position: sticky;
-    top: 2rem;
-    max-height: calc(100vh - 4rem);
+    top: 5.5rem;
+    max-height: calc(100vh - 7rem);
     overflow-y: auto;
   }
 
@@ -342,10 +362,18 @@ main {
   border-top: 1px solid var(--line);
 }
 
+/* 이전 글은 왼쪽, 다음 글은 오른쪽. 하나만 있어도 제자리를 지킨다. */
 .post-nav {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
   margin-top: 2rem;
+  line-height: 1.5;
+}
+
+.post-nav .next {
+  grid-column: 2;
+  text-align: right;
 }
 
 .post-nav a {

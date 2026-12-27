@@ -1,11 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { tags, type Tag } from "@/content/tags";
-import { parsePost, splitFrontmatter, type Frontmatter } from "./frontmatter";
+import { parsePost, type Frontmatter } from "./frontmatter";
 import { compileMdx, type Compiled } from "./mdx/compile";
 
 const postsDir = path.join(process.cwd(), "content/posts");
-const aboutFile = path.join(process.cwd(), "content/about.mdx");
 
 /** 사람이 채워야 할 자리를 나타내는 표시. 남아 있으면 발행할 수 없다. */
 export const PLACEHOLDER = "[작성 필요";
@@ -52,16 +51,22 @@ export function getUsedTags(): { tag: Tag; label: string; count: number }[] {
     .filter(({ count }) => count > 0);
 }
 
-export function getAbout() {
-  const { body } = splitFrontmatter(fs.readFileSync(aboutFile, "utf8"));
-  return { body, isComplete: !body.includes(PLACEHOLDER) };
-}
-
 /** 컴파일하고, 규칙을 어겼으면 빌드를 멈춘다. */
 export async function render(body: string, name: string): Promise<Extract<Compiled, { ok: true }>> {
   const result = await compileMdx(body);
   if (!result.ok) throw new Error(`${name}\n${result.errors.join("\n")}`);
   return result;
+}
+
+/** 초안은 배포되지 않으므로, 발행하는 글이 초안을 링크하면 404가 된다. */
+function findDraftLinks(body: string): string[] {
+  const slugs = [...body.matchAll(/\]\(\/posts\/([a-z0-9-]+)/g)].map((match) => match[1]);
+  return [...new Set(slugs)]
+    .filter((slug) => {
+      const file = path.join(postsDir, `${slug}.mdx`);
+      return fs.existsSync(file) && parsePost(fs.readFileSync(file, "utf8")).data?.draft;
+    })
+    .map((slug) => `초안인 글로 가는 링크입니다: /posts/${slug}`);
 }
 
 /** 글 하나의 문제를 모두 찾는다. scripts/check.ts와 테스트가 쓴다. */
@@ -75,6 +80,7 @@ export async function checkPost(slug: string, source: string): Promise<string[]>
   if (parsed.data && !parsed.data.draft && source.includes(PLACEHOLDER)) {
     errors.push(`"${PLACEHOLDER}" 표시가 남아 있습니다. 채우거나 draft: true로 두세요`);
   }
+  if (parsed.data && !parsed.data.draft) errors.push(...findDraftLinks(parsed.body));
   const compiled = await compileMdx(parsed.body);
   if (!compiled.ok) errors.push(...compiled.errors);
   return errors;

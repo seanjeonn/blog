@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
+import { SiteHeader } from "@/components/site-header";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { site } from "@/lib/site";
 import { themeScript } from "@/lib/theme-script";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
-  authors: [{ name: site.author.name, url: "/about" }],
+  authors: [{ name: site.author.name, url: site.author.github }],
   openGraph: { siteName: site.name, locale: site.locale, type: "website" },
   twitter: { card: "summary_large_image" },
   alternates: { types: { "application/rss+xml": "/rss.xml" } },
@@ -32,16 +33,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#content">
           본문으로 건너뛰기
         </a>
-        <header className="site-header">
+        <SiteHeader>
           <Link href="/" className="site-name">
             {site.name}
           </Link>
           <nav aria-label="주요 메뉴">
             <Link href="/tags">태그</Link>
-            <Link href="/about">소개</Link>
             <ThemeToggle />
           </nav>
-        </header>
+        </SiteHeader>
         <main id="content">{children}</main>
         <footer className="site-footer">
           <span>© {site.author.name}</span>
