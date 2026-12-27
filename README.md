@@ -25,7 +25,7 @@ Next.js와 MDX로 만든 정적 블로그입니다. 글은 파일 하나이고, 
 | 태그 | `content/tags.ts` |
 | 색, 글꼴, 글자 크기 | `app/globals.css` 맨 위 |
 | 코드 글꼴 | `app/layout.tsx`의 `JetBrains_Mono` |
-| 글 형식 규칙 | `lib/frontmatter.ts`, `lib/mdx/rules.ts` |
+| 글 형식 규칙 | `lib/frontmatter.ts`, `lib/mdx/rules.ts`, `lib/mdx/layout.ts` |
 
 ## 배포
 

@@ -15,11 +15,17 @@ date: 2026-01-02
 ${extra}---
 `;
 
+const section = "\n## 두 번째 질문일까요?\n\n답이 되는 문단입니다.\n";
+const intro = "\n도입 문단입니다.\n";
+const skeleton = `${intro}\n## 첫 번째 질문일까요?\n\n답이 되는 문단입니다.\n${section}`;
+
 const check = (body: string, extra?: string, slug = "sample") =>
   checkPost(slug, head(extra) + body);
 
 test("올바른 글은 통과한다", async () => {
   const body = `
+도입 문단입니다.
+
 ## 질문일까요?
 
 수식 $a^2$와 \\$5, 각주[^1]입니다. {/* 메모 */}
@@ -33,7 +39,7 @@ const tag = "<div>";
 </Callout>
 
 [^1]: 각주 내용
-`;
+${section}`;
   assert.deepEqual(await check(body), []);
 });
 
@@ -73,14 +79,44 @@ for (const [name, body, expected] of rejected) {
   });
 }
 
+const layout: [name: string, body: string, expected: RegExp][] = [
+  ["도입 문단 없음", skeleton.replace(intro, ""), /도입 문단/],
+  ["섹션 하나", `${intro}${section}`, /2개 이상/],
+  ["질문이 아닌 헤더", skeleton.replaceAll("일까요?", ""), /질문으로/],
+  ["헤더 바로 다음의 표", `${skeleton}\n### 비교\n\n| a | b |\n| - | - |\n`, /답이 되는 문단/],
+  ["내용 없는 헤더", `${skeleton}\n## 끝일까요?\n`, /답이 되는 문단/],
+  ["앞을 가리키는 시작", `${skeleton}\n### 이유\n\n이것 때문입니다.\n`, /그 문단만/],
+  ["긴 문단", `${skeleton}\n${"문장입니다. ".repeat(5)}\n`, /4문장까지/],
+  ["해요체", `${skeleton}\n직접 만들었어요.\n`, /합니다체/],
+  ["예고 문구", `${skeleton}\n함께 알아보겠습니다.\n`, /상투적인/],
+  ["강조 박스 3개", skeleton + '\n<Callout type="tip">\n내용\n</Callout>\n'.repeat(3), /2개까지/],
+  ["초안 링크", `${skeleton}\n[글](/posts/mdx-build-check)\n`, /초안인 글/],
+];
+
+test("뼈대를 지킨 글은 통과한다", async () => {
+  assert.deepEqual(await check(skeleton), []);
+});
+
+for (const [name, body, expected] of layout) {
+  test(`${name}: 거부하고 다른 오류는 내지 않는다`, async () => {
+    const errors = await check(body);
+    assert.equal(errors.length, 1, errors.join("\n"));
+    assert.match(errors[0], expected);
+  });
+}
+
 test("줄 번호는 원본 파일과 같고, 여러 오류를 한 번에 알려준다", async () => {
-  const errors = await check("\n<div />\n\n# 제목\n");
-  const line = head().split("\n").length + 1;
+  const errors = await check(`${skeleton}\n<div />\n\n<span />\n`);
+  const line = (head() + skeleton).split("\n").length + 1;
   assert.equal(errors.length, 2);
   assert.match(errors[0], new RegExp(`^${line}번째 줄`));
 });
 
 test("frontmatter 오류를 거부한다", async () => {
+  const code = head().replace("첫 번째 요약", "첫 번째 `요약`") + skeleton;
+  assert.match((await checkPost("sample", code)).join(), /마크다운/);
+  const threeTags = head().replace("[web]", "[web, llm, rag]") + skeleton;
+  assert.match((await checkPost("sample", threeTags)).join(), /2개까지만/);
   assert.match((await check("", "updated: 2025-01-01\n")).join(), /updated/);
   assert.match((await check("", "updated: 2026-02-30\n")).join(), /실제 날짜/);
   assert.match((await check("", "category: x\n")).join(), /frontmatter/);

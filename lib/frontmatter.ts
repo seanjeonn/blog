@@ -16,18 +16,26 @@ const isoDate = z.string().refine(
   { error: "YYYY-MM-DD 형식의 실제 날짜여야 합니다" },
 );
 
+/** 제목과 요약은 마크다운으로 바꾸지 않고 그대로 보여주므로, 기호가 화면에 남는다. */
+const plain = z
+  .string()
+  .trim()
+  .refine((value) => !/`|\*\*|\]\(/.test(value), {
+    error: "마크다운(`코드`, **굵게**, [링크]())을 쓸 수 없습니다",
+  });
+
 const schema = z
   .strictObject({
-    title: z.string().trim().min(5).max(70),
+    title: plain.min(5).max(70),
     /** 검색 결과와 공유 카드에 나오는 한두 문장. */
-    description: z.string().trim().min(40).max(160),
+    description: plain.min(40).max(160),
     /** 글 첫머리에 보이는 결론 요약. */
-    summary: z.array(z.string().trim().min(10).max(200)).min(2).max(4),
+    summary: z.array(plain.min(10).max(200)).min(2).max(4),
     type: z.enum(Object.keys(postTypes) as [keyof typeof postTypes]),
     tags: z
       .array(z.enum(Object.keys(tags) as [Tag, ...Tag[]]))
       .min(1)
-      .max(4)
+      .max(2, { error: "태그는 2개까지만 붙일 수 있습니다" })
       .refine((list) => new Set(list).size === list.length, { error: "태그가 중복됐습니다" }),
     date: isoDate,
     updated: isoDate.optional(),

@@ -11,6 +11,7 @@ import remarkMath from "remark-math";
 import type { ShikiTransformer } from "shiki";
 import { visit } from "unist-util-visit";
 import { VFile } from "vfile";
+import { remarkLayout } from "./layout";
 import { remarkRules } from "./rules";
 
 export type TocItem = { id: string; text: string; depth: 2 | 3 };
@@ -55,7 +56,7 @@ export async function compileMdx(body: string): Promise<Compiled> {
   try {
     const { default: Content } = await evaluate(file, {
       ...runtime,
-      remarkPlugins: [remarkGfm, remarkMath, [remarkRules, { errors }]],
+      remarkPlugins: [remarkGfm, remarkMath, [remarkRules, { errors }], [remarkLayout, { errors }]],
       remarkRehypeOptions: { footnoteLabel: "각주", footnoteBackLabel: "본문으로 돌아가기" },
       rehypePlugins: [
         rehypeSlug,
