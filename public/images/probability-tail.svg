@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<rect width="1200" height="520" fill="#f4f6f7"/>
+<g fill="#1b2125" font-size="26" font-weight="700"><text x="60" y="62">토큰 하나하나의 확률</text><text x="890" y="62">모두 더한 확률</text></g>
+<path d="M60 390V149q0 -4 4 -4H88q4 0 4 4V390Z" fill="#2a6fa5"/>
+<path d="M100 390V254q0 -4 4 -4H128q4 0 4 4V390Z" fill="#2a6fa5"/>
+<path d="M140 390V310q0 -4 4 -4H168q4 0 4 4V390Z" fill="#2a6fa5"/>
+<path d="M180 390V338q0 -4 4 -4H208q4 0 4 4V390Z" fill="#2a6fa5"/>
+<path d="M220 390V359q0 -4 4 -4H248q4 0 4 4V390Z" fill="#2a6fa5"/>
+<path d="M260 390V373q0 -4 4 -4H288q4 0 4 4V390Z" fill="#2a6fa5"/>
+<path d="M300 390V383.5q0 -4 4 -4H328q4 0 4 4V390Z" fill="#2a6fa5"/>
+<path d="M340 390V388.25q0 -1.75 1.75 -1.75H370.25q1.75 0 1.75 1.75V390Z" fill="#2a6fa5"/>
+<text x="76" y="135" text-anchor="middle" font-size="20" fill="#1b2125">35%</text>
+<text x="116" y="240" text-anchor="middle" font-size="20" fill="#1b2125">20%</text>
+<text x="156" y="296" text-anchor="middle" font-size="20" fill="#1b2125">12%</text>
+<rect x="388" y="387" width="412" height="3" fill="#b85c14"/>
+<path d="M60 390.5H800" stroke="#b9c3c9"/>
+<path d="M60 408v8H372v-8M388 408v8H800v-8" fill="none" stroke="#5b676e" stroke-width="1.5"/>
+<g text-anchor="middle"><g font-size="24" font-weight="700" fill="#1b2125"><text x="216" y="448">앞쪽 8개</text><text x="594" y="448">꼬리 3만 개</text></g><g font-size="20" fill="#5b676e"><text x="430" y="496">확률이 높은 토큰부터 순서대로 (꼬리는 줄여서 그림)</text><text x="594" y="368">하나에 0.0005%</text></g></g>
+<path d="M890 390V137.0H990V390Z" fill="#2a6fa5"/>
+<path d="M890 135.0V94q0 -4 4 -4H986q4 0 4 4V135.0Z" fill="#b85c14"/>
+<g fill="#1b2125" font-size="24" font-weight="700"><text x="1008" y="114.5">꼬리 15%</text><text x="1008" y="270.5">앞쪽 85%</text></g><text x="1008" y="142.5" font-size="20" fill="#5b676e">약 7번에 1번</text>
+<path d="M890 390.5H990" stroke="#b9c3c9"/></svg>
