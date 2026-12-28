@@ -7,7 +7,7 @@ import { PostDate } from "@/components/post-date";
 import { tags } from "@/content/tags";
 import { postTypes } from "@/lib/frontmatter";
 import { getPost, getPosts, render } from "@/lib/posts";
-import { site } from "@/lib/site";
+import { alternates, site } from "@/lib/site";
 import { postLd } from "@/lib/structured-data";
 
 // 빌드할 때 만든 글 말고는 모두 404로 둔다.
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/posts/[slug]">): 
   return {
     title: post.title,
     description: post.description,
-    alternates: { canonical: url },
+    alternates: alternates(url),
     robots: post.draft ? { index: false } : undefined,
     openGraph: {
       type: "article",

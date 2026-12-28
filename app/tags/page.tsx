@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getUsedTags } from "@/lib/posts";
+import { alternates } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "태그",
-  alternates: { canonical: "/tags" },
+  alternates: alternates("/tags"),
 };
 
 export default function TagsPage() {
