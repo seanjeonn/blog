@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PostList } from "@/components/post-list";
 import { isTag, tags } from "@/content/tags";
 import { getPosts, getUsedTags } from "@/lib/posts";
+import { alternates } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/tags/[tag]">): Pr
   return {
     title: tags[tag],
     description: `${tags[tag]}에 관한 글 모음입니다.`,
-    alternates: { canonical: `/tags/${tag}` },
+    alternates: alternates(`/tags/${tag}`),
   };
 }
 

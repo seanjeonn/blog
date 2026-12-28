@@ -11,6 +11,8 @@ const personLd = {
 export const websiteLd = {
   "@type": "WebSite",
   name: site.name,
+  /** 검색엔진이 블로그 이름을 쓰지 않을 때 대신 쓸 이름. */
+  alternateName: new URL(site.url).host,
   description: site.description,
   url: absoluteUrl("/"),
   inLanguage: site.language,

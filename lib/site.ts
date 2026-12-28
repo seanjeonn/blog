@@ -1,17 +1,6 @@
-/**
- * 사이트 주소. 도메인이 정해지면 Vercel 환경 변수 SITE_URL 하나만 설정하면 된다.
- * 설정하지 않으면 Vercel이 알려주는 프로덕션 주소를 쓴다.
- */
-function resolveUrl(): string {
-  const explicit = process.env.SITE_URL;
-  if (explicit) return explicit.replace(/\/+$/, "");
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercel) return `https://${vercel}`;
-  return "http://localhost:3000";
-}
-
 export const site = {
-  url: resolveUrl(),
+  /** 검색엔진용 주소, 사이트맵, RSS, 공유 이미지가 모두 이 값을 쓴다. 끝에 `/`를 붙이지 않는다. */
+  url: "https://blog.seanlabs.kr",
   name: "개발 블로그",
   /** 화면에는 보이지 않는다. 검색 결과와 RSS에만 쓴다. */
   description: "AI 개발과 프로젝트에 관한 수현의 개발 블로그",
@@ -24,3 +13,9 @@ export const site = {
 } as const;
 
 export const absoluteUrl = (path: string) => new URL(path, site.url).toString();
+
+/** 페이지의 대표 주소와 RSS 위치. 페이지에서 alternates를 쓰면 레이아웃의 값이 통째로 바뀌므로 함께 적는다. */
+export const alternates = (path: string) => ({
+  canonical: path,
+  types: { "application/rss+xml": "/rss.xml" },
+});

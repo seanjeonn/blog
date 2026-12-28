@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { PostList } from "@/components/post-list";
 import { getPosts } from "@/lib/posts";
-import { site } from "@/lib/site";
+import { alternates, site } from "@/lib/site";
 import { websiteLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/", types: { "application/rss+xml": "/rss.xml" } },
+  alternates: alternates("/"),
 };
 
 export default function HomePage() {
