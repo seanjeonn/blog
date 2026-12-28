@@ -1,7 +1,7 @@
 export const site = {
   /** 검색엔진용 주소, 사이트맵, RSS, 공유 이미지가 모두 이 값을 쓴다. 끝에 `/`를 붙이지 않는다. */
   url: "https://blog.seanlabs.kr",
-  name: "개발 블로그",
+  name: "SeanLabs",
   /** 화면에는 보이지 않는다. 검색 결과와 RSS에만 쓴다. */
   description: "AI 개발과 프로젝트에 관한 수현의 개발 블로그",
   locale: "ko_KR",
