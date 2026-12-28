@@ -11,6 +11,7 @@ import remarkMath from "remark-math";
 import type { ShikiTransformer } from "shiki";
 import { visit } from "unist-util-visit";
 import { VFile } from "vfile";
+import { codeColorReplacements, codeThemes } from "./code-theme";
 import { remarkLayout } from "./layout";
 import { remarkRules } from "./rules";
 
@@ -66,7 +67,8 @@ export async function compileMdx(body: string): Promise<Compiled> {
         [
           rehypeShikiFromHighlighter,
           {
-            themes: { light: "github-light", dark: "github-dark" },
+            themes: codeThemes,
+            colorReplacements: codeColorReplacements,
             defaultColor: "light-dark()",
             transformers: [transformerMetaHighlight(), codeMeta],
           },
