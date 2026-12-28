@@ -72,7 +72,7 @@
 | `title` | 5~70자 |
 | `description` | 40~160자 |
 | `summary` | 2~4줄, 한 줄에 10~200자 |
-| `type` | `ai-dev` 또는 `project` |
+| `type` | `ai-dev` 또는 `project`. 화면에는 보이지 않음 |
 | `tags` | `content/tags.ts`에 있는 것으로 1~2개. 글의 중심 주제만 고르고, 새 태그는 꼭 필요할 때만 추가 |
 | `date`, `updated` | `YYYY-MM-DD`. `updated`는 내용을 고쳤을 때만 |
 | `draft` | `true`면 로컬과 Vercel 미리보기에만 보임 |

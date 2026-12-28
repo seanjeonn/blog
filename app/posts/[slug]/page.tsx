@@ -5,7 +5,6 @@ import { JsonLd } from "@/components/json-ld";
 import { mdxComponents } from "@/components/mdx";
 import { PostDate } from "@/components/post-date";
 import { tags } from "@/content/tags";
-import { postTypes } from "@/lib/frontmatter";
 import { getPost, getPosts, render } from "@/lib/posts";
 import { alternates, site } from "@/lib/site";
 import { postLd } from "@/lib/structured-data";
@@ -55,10 +54,11 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
     <article className="post">
       <JsonLd data={postLd(post)} />
       <header className="post-head">
-        <p className="post-meta">
-          <span>{postTypes[post.type]}</span>
-          {post.draft && <span className="draft">초안</span>}
-        </p>
+        {post.draft && (
+          <p className="post-meta">
+            <span className="draft">초안</span>
+          </p>
+        )}
         <h1>{post.title}</h1>
         <p className="post-meta">
           <a href={site.author.github} rel="author">
