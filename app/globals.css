@@ -207,7 +207,7 @@ main {
   padding: 0;
 }
 
-.post-list li {
+.post-list > li {
   padding-block: 1.6rem;
   border-top: 1px solid var(--line);
 }
@@ -263,6 +263,11 @@ main {
   flex-wrap: wrap;
   gap: 0.4rem 1rem;
   font-size: 0.94rem;
+}
+
+.post-meta .tag-list {
+  gap: 0.15rem 0.9rem;
+  font-size: inherit;
 }
 
 /* 글 */
