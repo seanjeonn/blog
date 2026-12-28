@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { mdxComponents } from "@/components/mdx";
 import { PostDate } from "@/components/post-date";
+import { TagList } from "@/components/tag-list";
 import { tags } from "@/content/tags";
 import { getPost, getPosts, render } from "@/lib/posts";
 import { alternates, site } from "@/lib/site";
@@ -102,13 +103,7 @@ export default async function PostPage({ params }: PageProps<"/posts/[slug]">) {
       </div>
 
       <footer className="post-foot">
-        <ul className="tag-list" aria-label="태그">
-          {post.tags.map((tag) => (
-            <li key={tag}>
-              <Link href={`/tags/${tag}`}>{tags[tag]}</Link>
-            </li>
-          ))}
-        </ul>
+        <TagList tags={post.tags} />
         {(newer || older) && (
           <nav className="post-nav" aria-label="이전 글과 다음 글">
             {older && (
