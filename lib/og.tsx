@@ -11,7 +11,7 @@ const font = (weight: "Bold" | "Medium") =>
   );
 
 /** 링크를 공유할 때 보이는 카드 이미지. 빌드할 때 만들어진다. */
-export async function ogImage({ title, label }: { title: string; label: string }) {
+export async function ogImage({ title, label = "" }: { title: string; label?: string }) {
   const [bold, medium] = await Promise.all([font("Bold"), font("Medium")]);
   return new ImageResponse(
     (

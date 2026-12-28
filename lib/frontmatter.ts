@@ -2,10 +2,8 @@ import { parse } from "yaml";
 import { z } from "zod";
 import { tags, type Tag } from "@/content/tags";
 
-export const postTypes = {
-  "ai-dev": "AI 개발",
-  project: "프로젝트",
-} as const;
+/** 어떤 틀(templates/)로 쓴 글인지 나타낸다. 화면에는 보이지 않는다. */
+const postTypes = ["ai-dev", "project"] as const;
 
 const isoDate = z.string().refine(
   (value) => {
@@ -31,7 +29,7 @@ const schema = z
     description: plain.min(40).max(160),
     /** 글 첫머리에 보이는 결론 요약. */
     summary: z.array(plain.min(10).max(200)).min(2).max(4),
-    type: z.enum(Object.keys(postTypes) as [keyof typeof postTypes]),
+    type: z.enum(postTypes),
     tags: z
       .array(z.enum(Object.keys(tags) as [Tag, ...Tag[]]))
       .min(1)
