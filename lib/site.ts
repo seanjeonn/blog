@@ -3,11 +3,11 @@ export const site = {
   url: "https://blog.seanlabs.kr",
   name: "SeanLabs",
   /** 화면에는 보이지 않는다. 검색 결과와 RSS에만 쓴다. */
-  description: "AI 개발과 프로젝트에 관한 수현의 개발 블로그",
+  description: "AI 개발과 프로젝트에 관한 seanjeonn의 개발 블로그",
   locale: "ko_KR",
   language: "ko",
   author: {
-    name: "수현",
+    name: "seanjeonn",
     github: "https://github.com/seanjeonn",
   },
 } as const;
