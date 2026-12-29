@@ -1,0 +1,223 @@
+---
+title: "LLM은 문장을 어떻게 숫자로 바꿀까?"
+description: "LLM이 문장을 토큰으로 자르고 임베딩 벡터로 바꾸는 과정을 설명합니다. BPE를 코드로 구현하고, 한국어와 영어의 토큰 수를 토크나이저별로 비교합니다."
+summary:
+  - "LLM은 문장을 토큰으로 자르고, 토큰마다 고유 ID를 붙인 뒤, 임베딩 벡터를 찾아옵니다."
+  - "토큰은 단어보다 작을 수 있습니다. BPE는 학습 텍스트에서 자주 붙어 나온 조각을 합쳐 Vocabulary를 만듭니다."
+  - "같은 내용이라도 언어와 Tokenizer에 따라 토큰 수가 다릅니다. 세계인권선언의 한국어 토큰 수는 GPT-4o의 Tokenizer에서 영어의 1.35배였습니다."
+  - "임베딩 단계에서는 같은 토큰이면 항상 같은 벡터입니다. 문맥에 따른 의미는 이후 단계에서 반영됩니다."
+type: ai-dev
+tags: [llm]
+date: 2026-12-29
+---
+
+[LLM은 다음 토큰의 확률을 예측해 문장을 생성합니다](/posts/how-llm-generates-text). 이 글에서는 그보다 앞 단계인, 문장이 모델이 계산할 수 있는 숫자로 바뀌는 과정을 다뤄보겠습니다.
+
+## 문장은 어떻게 숫자로 표현될까?
+
+문장은 토큰, 토큰 ID, 임베딩 벡터의 순서로 바뀝니다. 문장을 토큰으로 자르고 ID를 붙이는 과정을 토큰화(tokenization), ID를 벡터로 바꾸는 과정을 임베딩(embedding)이라고 합니다.
+
+<Figure src="/images/text-to-vectors.svg" alt="나는 커피를 마셨다라는 문장이 토큰 7개로 잘리고, 토큰마다 ID가 붙은 뒤, ID마다 벡터 하나로 바뀌는 과정" caption="토큰과 ID는 GPT-4o의 토크나이저로 자른 실제 결과입니다." />
+
+두 과정은 만들어지는 시점이 다릅니다. Tokenizer의 Vocabulary, 즉 토큰과 ID의 목록은 보통 모델을 학습하기 전에 정해 두고 바꾸지 않습니다. 반면, 임베딩 벡터의 값은 모델을 학습하면서 함께 업데이트됩니다.
+
+Vocabulary는 모델이 쓸 수 있는 모든 토큰에 번호를 붙인 사전입니다. [GPT-4o의 Vocabulary](https://github.com/openai/tiktoken/blob/0.14.0/tiktoken_ext/openai_public.py#L95-L100)에는 약 20만 개의 토큰이 있습니다. Tokenizer는 문장을 이 사전에 있는 정해진 토큰으로만 자르고, 모델이 다음 토큰을 고를 때의 후보도 이 사전 안에 있습니다.
+
+## 왜 단어 단위로 자르지 않을까?
+
+단어 단위로 자르면 Vocabulary가 지나치게 커지고, Vocabulary에 없는 단어는 처리할 수 없기 때문입니다. 한국어에서는 "커피", "커피를", "커피는", "커피와"가 모두 다른 단어가 됩니다. 반대로 글자 단위로 자르면 Vocabulary는 작아지지만 문장 하나에 필요한 토큰이 많아집니다.
+
+| 단위 | Vocabulary 크기 | 토큰 수 | 처음 보는 단어 |
+| --- | --- | --- | --- |
+| 단어 | 매우 큼 | 적음 | 처리하지 못함 |
+| 서브워드 | 정할 수 있음 | 중간 | 조각으로 나눔 |
+| 글자 | 작음 | 많음 | 글자로 나눔 |
+
+그래서 LLM은 주로 단어보다 작거나 같은 조각인 서브워드(subword)를 사용합니다. **자주 나오는 단어는 통째로 두고, 드문 단어는 조각으로 나누는 방법**입니다.
+
+## 어떤 조각을 토큰으로 삼을까?
+
+널리 쓰이는 BPE(Byte Pair Encoding)는 텍스트에서 가장 자주 같이 등장하는 두 조각을 하나로 합치는 일을 반복해 토큰을 정합니다. 이 알고리즘은 원래 데이터 압축 알고리즘이었고, [Sennrich 등의 2016년 논문](https://arxiv.org/abs/1508.07909)이 번역 모델에서 드문 단어를 처리하는 데 적용했습니다.
+
+1. 모든 단어를 글자로 나눕니다.
+2. 붙어 있는 두 조각의 쌍을 세어 가장 많이 나온 쌍을 찾습니다.
+3. 그 쌍을 새 조각 하나로 합치고 Vocabulary에 추가합니다.
+4. 원하는 Vocabulary 크기가 될 때까지 2, 3을 반복합니다.
+
+핵심만 파이썬으로 구현하면 아래와 같습니다. 단어 네 개의 등장 횟수를 넣고 다섯 번 합칩니다.
+
+```python title="bpe.py" {24,33}
+from collections import Counter
+
+
+def merge(symbols, pair):
+    out, i = [], 0
+    while i < len(symbols):
+        if symbols[i:i + 2] == pair:
+            out.append(symbols[i] + symbols[i + 1])
+            i += 2
+        else:
+            out.append(symbols[i])
+            i += 1
+    return tuple(out)
+
+
+def train_bpe(word_counts, num_merges):
+    words = {tuple(word): n for word, n in word_counts.items()}
+    merges = []
+    for _ in range(num_merges):
+        pairs = Counter()
+        for symbols, n in words.items():
+            for pair in zip(symbols, symbols[1:]):
+                pairs[pair] += n
+        best = max(pairs, key=pairs.get) # 가장 자주 붙어 나온 쌍
+        merges.append(best)
+        words = {merge(symbols, best): n for symbols, n in words.items()}
+    return merges
+
+
+def tokenize(word, merges):
+    symbols = tuple(word)
+    for pair in merges: # 학습할 때 합친 순서대로 적용
+        symbols = merge(symbols, pair)
+    return list(symbols)
+
+
+merges = train_bpe({"play": 5, "playing": 4, "played": 3, "going": 3}, 5)
+print(merges)
+print(tokenize("replaying", merges))
+```
+
+실행 결과는 아래와 같습니다.
+
+```text
+[('p', 'l'), ('pl', 'a'), ('pla', 'y'), ('i', 'n'), ('in', 'g')]
+['r', 'e', 'play', 'ing']
+```
+
+"replaying"은 학습에 없던 단어지만 "play"와 "ing"를 찾아냈습니다. BPE는 문법을 보지 않고 등장 횟수만 셉니다. "play"와 "ing"처럼 뜻이 있는 조각이 나온 것은 그 조각이 자주 반복되기 때문이며, 항상 뜻에 맞게 잘리지는 않습니다.
+
+### Vocabulary에 없는 글자는 어떻게 처리할까?
+
+Vocabulary에 바이트 256개를 모두 넣어 두면 어떤 글자도 처리할 수 있습니다. 컴퓨터는 글자를 0~255 사이의 숫자인 바이트 몇 개로 저장하므로, 모든 글자는 이 256가지 숫자의 조합입니다. [GPT-2의 토크나이저](https://github.com/openai/gpt-2/blob/master/src/encoder.py)가 이렇게 바이트 단위로 BPE를 적용합니다.
+
+예를 들어 "쏟"은 UTF-8에서 236, 143, 159라는 3바이트로 저장됩니다. "쏟"이 Vocabulary에 없더라도 바이트 토큰 3개로 나누면 표현할 수 있습니다. BPE는 이 바이트에서 시작해 자주 붙어 나오는 것끼리 합칩니다. 그래서 "다"처럼 흔한 글자는 토큰 하나가 되고, "쏟"처럼 드문 글자는 바이트로 남을 수 있습니다.
+
+## 실제 Tokenizer는 문장을 어떻게 자를까?
+
+실제 Tokenizer(토크나이저)는 사람이 생각하는 단어와 다른 곳에서 문장을 자릅니다. OpenAI가 공개한 토크나이저 라이브러리 [tiktoken](https://github.com/openai/tiktoken) 0.14.0으로 확인할 수 있습니다. `o200k_base`는 GPT-4o와 GPT-5에 쓰이는 토크나이저이고, Vocabulary는 약 20만 개입니다.
+
+```python title="tokenize_text.py"
+import tiktoken
+
+enc = tiktoken.get_encoding("o200k_base")
+
+for text in ["나는 커피를 마셨다", "I drank coffee", "쏟았다"]:
+    ids = enc.encode(text)
+    pieces = [enc.decode_single_token_bytes(i).decode("utf-8", "replace") for i in ids]
+    print(len(ids), ids, pieces)
+```
+
+```text
+7 [102052, 72491, 31361, 4831, 21096, 109182, 2276] ['나는', ' 커', '피', '를', ' 마', '셨', '다']
+3 [40, 63713, 12525] ['I', ' drank', ' coffee']
+4 [168, 237, 253, 69458] ['�', '�', '�', '았다']
+```
+
+"커피"는 두 토큰으로 잘렸고, "나는"은 조사가 붙은 채로 토큰 하나가 됐습니다. "쏟"은 바이트 세 개로 쪼개져서 토큰 하나만으로는 글자로 표시할 수 없습니다.
+
+단어 앞의 공백도 토큰의 일부입니다. 그래서 사람에게는 같은 단어라도 위치와 대소문자에 따라 ID가 달라질 수 있습니다.
+
+| 문자열 | 토큰 ID |
+| --- | --- |
+| `"coffee"` | 123960 |
+| `" coffee"` (앞에 공백) | 12525 |
+| `"Coffee"` | 90651 |
+
+<Callout type="info">
+모델은 글자가 아니라 토큰 ID를 받습니다. "strawberry에 r이 몇 개인가?"처럼 글자를 세는 질문이 까다로운 이유 중 하나가 이것입니다. `o200k_base`에서 공백이 앞에 붙은 " strawberry"는 ID 101830 하나이고, 이 번호에는 철자가 드러나 있지 않습니다.
+</Callout>
+
+## 한국어는 영어보다 토큰을 많이 쓸까?
+
+같은 내용이면 한국어가 토큰을 더 많이 쓰지만, 그 차이는 토크나이저에 따라 다릅니다. 세계인권선언 전체를 tiktoken 0.14.0의 토크나이저 세 가지로 잘라 토큰 수를 세어 봤습니다.
+
+본문은 [NLTK가 배포하는 세계인권선언 말뭉치](https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/udhr2.xml)의 한국어판과 영어판이고, 연속된 공백과 줄바꿈은 공백 하나로 바꿨습니다. 한국어판은 4,715자, 영어판은 10,637자입니다. 한국어가 영어의 몇 배인지 계산하면 GPT-2는 5.08배, GPT-4는 2.33배, GPT-4o는 1.35배였습니다.
+
+<Figure src="/images/korean-english-tokens.svg" alt="세계인권선언의 토큰 수. GPT-2는 한국어 9,867개와 영어 1,943개, GPT-4는 4,611개와 1,975개, GPT-4o는 2,661개와 1,977개" caption="영어는 거의 그대로, 한국어만 줄었습니다." />
+
+영어의 토큰 수는 세 토크나이저에서 거의 같고, 한국어만 9,867개에서 2,661개로 줄었습니다. Vocabulary에서 한글 음절이 하나 이상 온전히 들어 있는 토큰을 세면 GPT-2는 0개, GPT-4는 299개, GPT-4o는 2,365개입니다. 글자 수가 적다고 토큰 수도 적은 것은 아니었습니다.
+
+토큰 수는 비용과 직접 연결됩니다. API 요금은 보통 토큰 수로 매기고, 컨텍스트 윈도우도 토큰 수로 셉니다. [Petrov 등의 2023년 논문](https://arxiv.org/abs/2305.15425)은 같은 글을 여러 언어로 번역했을 때 토큰 수가 최대 15배까지 차이 나는 경우가 있다고 보고했습니다.
+
+## 토큰 ID를 왜 다시 벡터로 바꿀까?
+
+토큰 ID는 순서표 같은 번호일 뿐이라, 크기나 차이에 의미가 없기 때문입니다. ID 12525와 12526이 가깝다고 해서 두 토큰의 뜻이 비슷하지는 않습니다. 모델은 토큰마다 숫자 여러 개로 된 벡터를 두고, 이 벡터로 계산합니다.
+
+해당 벡터는 임베딩 행렬(embedding matrix)에 모여 있습니다. Vocabulary 크기가 $V$, 벡터의 차원이 $d$라면 행렬의 모양은 아래와 같습니다.
+
+$$
+E \in \mathbb{R}^{V \times d}
+$$
+
+토큰 ID가 $i$이면 $E$의 $i$번째 행을 꺼냅니다.
+
+```python title="embedding.py" {8,12}
+import numpy as np
+
+rng = np.random.default_rng(0)
+vocab_size, dim = 10, 4
+E = rng.normal(size=(vocab_size, dim)) # 임베딩 행렬
+
+token_ids = [7, 2, 7]
+x = E[token_ids] # 토큰 ID에 해당하는 행을 꺼냄
+print(x.shape) # (3, 4)
+
+one_hot = np.eye(vocab_size)[token_ids] # 해당 ID만 1이고 나머지는 0
+print(np.allclose(x, one_hot @ E)) # True
+```
+
+마지막 줄은 행을 꺼내는 일이 one-hot 벡터와 $E$의 행렬 곱과 같다는 것을 보여줍니다. 행렬 곱이므로 다른 가중치처럼 역전파(backpropagation)로 학습할 수 있습니다. $E$는 무작위 값에서 시작하고, 다음 토큰을 더 잘 맞히는 방향으로 업데이트됩니다.
+
+### 임베딩 행렬은 얼마나 클까?
+
+임베딩 행렬의 파라미터 수는 Vocabulary 크기와 차원 크기의 곱입니다. 가장 작은 GPT-2는 Vocabulary가 50,257개, 차원이 768이므로 약 3,860만 개입니다. [공개된 전체 파라미터 수](https://github.com/openai/gpt-2/blob/master/model_card.md)인 1억 2,400만 개로 나누면 전체의 약 31%입니다.
+
+즉, $V$를 키우면 문장당 토큰 수는 줄지만 이 행렬이 커지게 됩니다. 토크나이저의 $V$ 크기를 정할 때 두 가지를 함께 고려해야 하는 이유입니다. GPT-2는 [같은 행렬을 출력에서 로짓을 계산할 때도 다시 사용합니다](https://github.com/openai/gpt-2/blob/master/src/model.py#L171).
+
+## 의미가 비슷하면 벡터도 가까울까?
+
+비슷한 문맥에서 쓰이는 단어일수록 벡터도 가까워지는 경향이 있습니다. 두 벡터가 얼마나 같은 방향을 가리키는지는 코사인 유사도(cosine similarity)로 계산합니다. 1에 가까울수록 방향이 같고, 0에 가까우면 관련이 적다고 볼 수 있습니다.
+
+$$
+\cos(a, b) = \frac{a \cdot b}{\lVert a \rVert \, \lVert b \rVert}
+$$
+
+아래는 공개된 단어 벡터인 [GloVe](https://github.com/stanfordnlp/GloVe)로 계산한 값입니다. 위키백과 2014년판과 Gigaword 5로 학습한 [50차원 벡터](https://github.com/piskvorky/gensim-data)를 사용했습니다.
+
+| 단어 쌍 | 코사인 유사도 |
+| --- | --- |
+| coffee, tea | 0.81 |
+| coffee, cup | 0.36 |
+| coffee, keyboard | 0.15 |
+| hot, cold | 0.80 |
+| good, bad | 0.80 |
+
+"hot"과 "cold"는 반대말인데도 "coffee"와 "tea"만큼 가깝습니다. 둘 다 날씨나 음식을 말하는 비슷한 자리에 나오기 때문입니다. 즉, **벡터가 가깝다는 것은 뜻이 같다는 것이 아니라 쓰이는 자리가 비슷하다는 뜻**에 가깝다고 볼 수 있습니다.
+
+<Callout type="info">
+GloVe는 단어 벡터만 따로 학습한 모델입니다. LLM의 임베딩 행렬은 서브워드 단위이고 다음 토큰을 예측하면서 학습됩니다.
+</Callout>
+
+## 임베딩만으로 알 수 없는 것은 무엇일까?
+
+임베딩만으로는 같은 단어가 문맥에 따라 다른 뜻으로 쓰인 것을 구별할 수 없습니다. 토큰 ID가 같으면 언제나 같은 행을 꺼내기 때문입니다.
+
+- 나는 **은행**에서 돈을 인출했다.
+- 나는 **은행**을 주워서 집에 가져왔다.
+
+`o200k_base`로 자르면 두 문장의 "은행"은 모두 " 은"(87008)과 "행"(15719)이 됩니다. 하나는 금융 기관이고 하나는 열매지만, 임베딩 단계의 벡터는 완전히 같습니다. 문맥을 반영해 두 벡터를 다르게 만드는 일은 그다음 단계인 Attention이 맡습니다.
+
+토큰의 순서도 임베딩 행렬만으로는 알 수 없습니다. 토큰이 문장의 처음에 있든 끝에 있든 꺼내는 벡터가 같으므로, Transformer는 위치 정보를 따로 반영합니다.
+
+Vocabulary에 있다고 해서 잘 학습된 토큰이라는 보장도 없습니다. [Land와 Bartolo의 2024년 논문](https://arxiv.org/abs/2405.05417)은 Vocabulary에는 있지만 학습 데이터에는 거의 나오지 않은 토큰이 여러 모델에서 나타났으며, 이런 토큰이 모델의 이상 동작을 일으킬 수 있다고 설명합니다.
