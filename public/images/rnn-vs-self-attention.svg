@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<rect width="1200" height="860" fill="#f4f6f7"/>
+<text x="60" y="62" text-anchor="start" font-size="32" font-weight="700" fill="#1b2125">RNN</text>
+<text x="140" y="62" text-anchor="start" font-size="26" font-weight="400" fill="#56626a">앞 단어의 상태를 기다렸다가 계산</text>
+<text x="180.0" y="122" text-anchor="middle" font-size="26" font-weight="700" fill="#97500a">1단계</text>
+<rect x="60" y="145" width="240" height="70" rx="10" fill="#dbe8f2" stroke="#2a6fa5" stroke-width="2" />
+<text x="180.0" y="189.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">상태 1</text>
+<rect x="60" y="300" width="240" height="70" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="180.0" y="344.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">나는</text>
+<path d="M180.0 292.0L180.0 225.0M172.7 235.7L180.0 225.0L187.3 235.7" fill="none" stroke="#2a6fa5" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M304.0 180.0L335.0 180.0M324.3 172.7L335.0 180.0L324.3 187.3" fill="none" stroke="#97500a" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="460.0" y="122" text-anchor="middle" font-size="26" font-weight="700" fill="#97500a">2단계</text>
+<rect x="340" y="145" width="240" height="70" rx="10" fill="#dbe8f2" stroke="#2a6fa5" stroke-width="2" />
+<text x="460.0" y="189.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">상태 2</text>
+<rect x="340" y="300" width="240" height="70" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="460.0" y="344.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">오늘</text>
+<path d="M460.0 292.0L460.0 225.0M452.7 235.7L460.0 225.0L467.3 235.7" fill="none" stroke="#2a6fa5" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M584.0 180.0L615.0 180.0M604.3 172.7L615.0 180.0L604.3 187.3" fill="none" stroke="#97500a" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="740.0" y="122" text-anchor="middle" font-size="26" font-weight="700" fill="#97500a">3단계</text>
+<rect x="620" y="145" width="240" height="70" rx="10" fill="#dbe8f2" stroke="#2a6fa5" stroke-width="2" />
+<text x="740.0" y="189.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">상태 3</text>
+<rect x="620" y="300" width="240" height="70" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="740.0" y="344.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">커피를</text>
+<path d="M740.0 292.0L740.0 225.0M732.7 235.7L740.0 225.0L747.3 235.7" fill="none" stroke="#2a6fa5" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M864.0 180.0L895.0 180.0M884.3 172.7L895.0 180.0L884.3 187.3" fill="none" stroke="#97500a" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1020.0" y="122" text-anchor="middle" font-size="26" font-weight="700" fill="#97500a">4단계</text>
+<rect x="900" y="145" width="240" height="70" rx="10" fill="#dbe8f2" stroke="#2a6fa5" stroke-width="2" />
+<text x="1020.0" y="189.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">상태 4</text>
+<rect x="900" y="300" width="240" height="70" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="1020.0" y="344.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">마셨다</text>
+<path d="M1020.0 292.0L1020.0 225.0M1012.7 235.7L1020.0 225.0L1027.3 235.7" fill="none" stroke="#2a6fa5" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 425H1140" stroke="#b9c3c9" stroke-width="2"/>
+<text x="60" y="492" text-anchor="start" font-size="32" font-weight="700" fill="#1b2125">Self-Attention</text>
+<text x="290" y="492" text-anchor="start" font-size="26" font-weight="400" fill="#56626a">모든 단어를 직접 보고 동시에 계산</text>
+<text x="1140" y="492" text-anchor="end" font-size="26" font-weight="700" fill="#97500a">모두 1단계</text>
+<path d="M180.0 752.0L180.0 605.0" fill="none" stroke="#2a6fa5" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460.0 752.0L180.0 605.0" fill="none" stroke="#2a6fa5" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M740.0 752.0L180.0 605.0" fill="none" stroke="#2a6fa5" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1020.0 752.0L180.0 605.0" fill="none" stroke="#2a6fa5" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180.0 752.0L460.0 605.0" fill="none" stroke="#2a6fa5" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460.0 752.0L460.0 605.0" fill="none" stroke="#2a6fa5" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M740.0 752.0L460.0 605.0" fill="none" stroke="#2a6fa5" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1020.0 752.0L460.0 605.0" fill="none" stroke="#2a6fa5" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180.0 752.0L1020.0 605.0" fill="none" stroke="#2a6fa5" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460.0 752.0L1020.0 605.0" fill="none" stroke="#2a6fa5" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M740.0 752.0L1020.0 605.0" fill="none" stroke="#2a6fa5" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1020.0 752.0L1020.0 605.0" fill="none" stroke="#2a6fa5" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180.0 752.0L672.8 606.0M660.4 602.0L672.8 606.0L664.6 616.1" fill="none" stroke="#97500a" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460.0 752.0L706.4 606.0M693.4 605.2L706.4 606.0L700.9 617.8" fill="none" stroke="#97500a" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M740.0 752.0L740.0 606.0M732.7 616.7L740.0 606.0L747.3 616.7" fill="none" stroke="#97500a" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1020.0 752.0L773.6 606.0M779.1 617.8L773.6 606.0L786.6 605.2" fill="none" stroke="#97500a" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="60" y="525" width="240" height="70" rx="10" fill="#dbe8f2" stroke="#2a6fa5" stroke-width="2" />
+<text x="180.0" y="569.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">벡터 1</text>
+<rect x="60" y="760" width="240" height="70" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="180.0" y="804.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">나는</text>
+<rect x="340" y="525" width="240" height="70" rx="10" fill="#dbe8f2" stroke="#2a6fa5" stroke-width="2" />
+<text x="460.0" y="569.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">벡터 2</text>
+<rect x="340" y="760" width="240" height="70" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="460.0" y="804.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">오늘</text>
+<rect x="620" y="525" width="240" height="70" rx="10" fill="#dbe8f2" stroke="#97500a" stroke-width="2" />
+<text x="740.0" y="569.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">벡터 3</text>
+<rect x="620" y="760" width="240" height="70" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="740.0" y="804.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">커피를</text>
+<rect x="900" y="525" width="240" height="70" rx="10" fill="#dbe8f2" stroke="#2a6fa5" stroke-width="2" />
+<text x="1020.0" y="569.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">벡터 4</text>
+<rect x="900" y="760" width="240" height="70" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="1020.0" y="804.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">마셨다</text>
+</svg>

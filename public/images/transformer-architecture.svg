@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1330" viewBox="0 0 1200 1330" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<rect width="1200" height="1330" fill="#f4f6f7"/>
+<rect x="40" y="640" width="520" height="360" rx="16" fill="#fff" stroke="#2a6fa5" stroke-width="3" />
+<rect x="640" y="410" width="520" height="590" rx="16" fill="#fff" stroke="#2a6fa5" stroke-width="3" />
+<text x="60" y="622" text-anchor="start" font-size="30" font-weight="700" fill="#1b2125">Encoder</text>
+<text x="540" y="622" text-anchor="end" font-size="28" font-weight="700" fill="#97500a">× 6층</text>
+<text x="660" y="392" text-anchor="start" font-size="30" font-weight="700" fill="#1b2125">Decoder</text>
+<text x="1140" y="392" text-anchor="end" font-size="28" font-weight="700" fill="#97500a">× 6층</text>
+<rect x="80" y="895" width="440" height="76" rx="10" fill="#dbe8f2" stroke="#2a6fa5" stroke-width="2" />
+<text x="300.0" y="942.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">Self-Attention</text>
+<rect x="80" y="842" width="440" height="44" rx="10" fill="#eceff1" stroke="#b9c3c9" stroke-width="2" />
+<text x="300.0" y="871.7" text-anchor="middle" font-size="22" font-weight="400" fill="#56626a">Add &amp; Norm</text>
+<rect x="80" y="727" width="440" height="76" rx="10" fill="#f6e5d3" stroke="#97500a" stroke-width="2" />
+<text x="300.0" y="774.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">Feed Forward</text>
+<rect x="80" y="674" width="440" height="44" rx="10" fill="#eceff1" stroke="#b9c3c9" stroke-width="2" />
+<text x="300.0" y="703.7" text-anchor="middle" font-size="22" font-weight="400" fill="#56626a">Add &amp; Norm</text>
+<path d="M300.0 842.0L300.0 809.0M292.7 819.7L300.0 809.0L307.3 819.7" fill="none" stroke="#56626a" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="680" y="895" width="440" height="76" rx="10" fill="#dbe8f2" stroke="#2a6fa5" stroke-width="2" />
+<text x="900.0" y="942.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">Masked Self-Attention</text>
+<rect x="680" y="842" width="440" height="44" rx="10" fill="#eceff1" stroke="#b9c3c9" stroke-width="2" />
+<text x="900.0" y="871.7" text-anchor="middle" font-size="22" font-weight="400" fill="#56626a">Add &amp; Norm</text>
+<rect x="680" y="680" width="440" height="76" rx="10" fill="#dbe8f2" stroke="#2a6fa5" stroke-width="2" />
+<text x="900.0" y="727.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">Encoder-Decoder Attention</text>
+<rect x="680" y="627" width="440" height="44" rx="10" fill="#eceff1" stroke="#b9c3c9" stroke-width="2" />
+<text x="900.0" y="656.7" text-anchor="middle" font-size="22" font-weight="400" fill="#56626a">Add &amp; Norm</text>
+<rect x="680" y="502" width="440" height="76" rx="10" fill="#f6e5d3" stroke="#97500a" stroke-width="2" />
+<text x="900.0" y="549.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">Feed Forward</text>
+<rect x="680" y="449" width="440" height="44" rx="10" fill="#eceff1" stroke="#b9c3c9" stroke-width="2" />
+<text x="900.0" y="478.7" text-anchor="middle" font-size="22" font-weight="400" fill="#56626a">Add &amp; Norm</text>
+<path d="M900.0 842.0L900.0 762.0M892.7 772.7L900.0 762.0L907.3 772.7" fill="none" stroke="#56626a" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M900.0 627.0L900.0 584.0M892.7 594.7L900.0 584.0L907.3 594.7" fill="none" stroke="#56626a" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300.0 674.0L300.0 560.0L600.0 560.0L600.0 718.0L674.0 718.0M663.3 710.7L674.0 718.0L663.3 725.3" fill="none" stroke="#97500a" stroke-width="4" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300.0" y="535" text-anchor="middle" font-size="26" font-weight="700" fill="#97500a">입력 토큰별 벡터</text>
+<rect x="80" y="1060" width="440" height="64" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="300.0" y="1101.1" text-anchor="middle" font-size="26" font-weight="700" fill="#1b2125">임베딩 + 위치 정보</text>
+<path d="M300.0 1060.0L300.0 977.0M292.7 987.7L300.0 977.0L307.3 987.7" fill="none" stroke="#56626a" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="80" y="1190" width="440" height="70" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="300.0" y="1234.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">나는 커피를 마셨다</text>
+<path d="M300.0 1190.0L300.0 1130.0M292.7 1140.7L300.0 1130.0L307.3 1140.7" fill="none" stroke="#56626a" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300.0" y="1298" text-anchor="middle" font-size="26" font-weight="400" fill="#56626a">입력 문장</text>
+<rect x="680" y="1060" width="440" height="64" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="900.0" y="1101.1" text-anchor="middle" font-size="26" font-weight="700" fill="#1b2125">임베딩 + 위치 정보</text>
+<path d="M900.0 1060.0L900.0 977.0M892.7 987.7L900.0 977.0L907.3 987.7" fill="none" stroke="#56626a" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="680" y="1190" width="440" height="70" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="900.0" y="1234.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">&lt;시작&gt; I drank</text>
+<path d="M900.0 1190.0L900.0 1130.0M892.7 1140.7L900.0 1130.0L907.3 1140.7" fill="none" stroke="#56626a" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="900.0" y="1298" text-anchor="middle" font-size="26" font-weight="400" fill="#56626a">지금까지의 번역문</text>
+<rect x="680" y="280" width="440" height="64" rx="10" fill="#fff" stroke="#b9c3c9" stroke-width="2" />
+<text x="900.0" y="321.1" text-anchor="middle" font-size="26" font-weight="700" fill="#1b2125">Linear + Softmax</text>
+<path d="M900.0 449.0L900.0 350.0M892.7 360.7L900.0 350.0L907.3 360.7" fill="none" stroke="#56626a" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="680" y="140" width="440" height="70" rx="10" fill="#fff" stroke="#97500a" stroke-width="2" />
+<text x="900.0" y="184.8" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2125">coffee</text>
+<path d="M900.0 280.0L900.0 216.0M892.7 226.7L900.0 216.0L907.3 226.7" fill="none" stroke="#56626a" stroke-width="3" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="900.0" y="118" text-anchor="middle" font-size="26" font-weight="400" fill="#56626a">다음 토큰</text>
+<text x="80" y="80" text-anchor="start" font-size="32" font-weight="700" fill="#1b2125">Transformer</text>
+<rect x="80" y="120" width="34" height="34" rx="6" fill="#dbe8f2" stroke="#2a6fa5" stroke-width="2" />
+<text x="130" y="147" text-anchor="start" font-size="26" font-weight="400" fill="#1b2125">토큰끼리 정보를 주고받음</text>
+<rect x="80" y="172" width="34" height="34" rx="6" fill="#f6e5d3" stroke="#97500a" stroke-width="2" />
+<text x="130" y="199" text-anchor="start" font-size="26" font-weight="400" fill="#1b2125">토큰마다 따로 계산</text>
+</svg>
